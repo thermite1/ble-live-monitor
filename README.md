@@ -80,49 +80,22 @@ Environment used for testing was Windows with Python 3.12.10, Tk 8.6, and Bleak 
 | Passed with mocks | An unavailable adapter, empty scan, failed connection and retry, missing or unreadable GATT fields, failed reads, unexpected disconnection, and window-close cleanup produced the expected results. Standard GATT UUIDs and value decoding were verified with Bleak service objects. |
 | Passed with mocks | Apple hardware and software revisions, GATT name fallback, and the display of unsupported or failed reads were verified through the interface. |
 | Passed in simulation | Incoming heart rate packets refreshed both the right panel and the JSON view. The feed stopped on disconnect and started again on reconnect. |
-| Verified on hardware | A connection to an iPad returned four standard GATT reads and one successful notification subscription. The capture contained zero notification packets. |
 | Passed with mocks | Both standard battery formats were checked with boundary percentages, optional fields, invalid data, and missing batteries. The Battery Level Status fallback was not verified on a physical watch. |
 | Failed initially, fixed and retested | Multiple Battery Service instances caused the GATT lookup to fail, and an unavailable adapter displayed a raw exception tuple. The app now uses the first valid battery reading and shows a readable error message. Both checks passed after the fixes. |
 | Pending | A physical smartwatch session, a disabled-adapter test, and testing on macOS and Linux. |
 
-### Example output from the simulated watch
+### Published smartwatch test
 
-The demo watch reports **78% battery**, manufacturer **Demo Wearables**, model **SW-100**, and firmware **1.0.0**. Here is an excerpt from its live JSON feed. The battery byte `4e` is decimal 78. In the heart rate payload `00 48`, the first byte is the flags field and `48` is decimal 72 bpm.
+A test reported in the Bleak issue tracker used a **Pine64 PineTime** running **InfiniTime** on a computer running Ubuntu 20.04.2 LTS. A Python script with Bleak 0.12.1 read the watch's device name and subscribed to Heart Rate Measurement (`2A37`). The following JSON summarizes the decoded readings in the published console log. [Bleak issue #630](https://github.com/hbldh/bleak/issues/630)
 
 ```json
 {
-  "address": "SIM-001",
-  "simulated": true,
-  "notifications": [
-    {
-      "service_uuid": "0000180d-0000-1000-8000-00805f9b34fb",
-      "characteristic_uuid": "00002a37-0000-1000-8000-00805f9b34fb",
-      "data_hex": "00 48",
-      "heart_rate_bpm": 72
-    }
-  ],
-  "gatt_reads": [
-    {
-      "service_uuid": "0000180f-0000-1000-8000-00805f9b34fb",
-      "characteristic_uuid": "00002a19-0000-1000-8000-00805f9b34fb",
-      "data_hex": "4e"
-    }
-  ]
+  "device": "Pine64 PineTime",
+  "gatt_device_name": "InfiniTime",
+  "characteristic_uuid": "00002a37-0000-1000-8000-00805f9b34fb",
+  "heart_rate_bpm": [53, 30, 52, 45]
 }
 ```
-
-### Observed GATT reads from a physical iPad
-
-In a real BLE session with Simulation Mode off, the connected iPad returned these values.
-
-| Characteristic | Bytes (hex) | Decoded value |
-| --- | --- | --- |
-| Device Name (`2A00`) | `69 50 61 64` | `iPad` |
-| Appearance (`2A01`) | `80 02` | `0x0280` (Generic Media Player) |
-| Manufacturer Name (`2A29`) | `41 70 70 6c 65 20 49 6e 63 2e` | `Apple Inc.` |
-| Model Number (`2A24`) | `69 50 61 64 31 35 2c 33` | `iPad15,3` |
-
-The iPad did not expose the standard Battery Service (`180F`) in this session. One notification subscription succeeded and two returned access or authentication errors. The capture contained no live packets.
 
 ## Limitations
 
