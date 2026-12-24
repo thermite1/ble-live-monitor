@@ -102,6 +102,354 @@ The watch returned `LS767(4th)` in the Manufacturer Name characteristic. Seven o
 
 All six subscriptions showed `Subscribed`. No live packets arrived before the capture was taken, and the watch did not expose the standard Heart Rate Measurement (`2A37`) characteristic in this session.
 
+<details>
+<summary>Full Ultra2 JSON capture</summary>
+
+The Bluetooth address is redacted. The GATT reads, service inventory, and subscription results are reproduced from the captured session.
+
+```json
+{
+  "address": "[redacted]",
+  "simulated": false,
+  "notifications": [],
+  "gatt_reads": [
+    {
+      "service_uuid": "00001800-0000-1000-8000-00805f9b34fb",
+      "characteristic_uuid": "00002a00-0000-1000-8000-00805f9b34fb",
+      "handle": 2,
+      "data_hex": ""
+    },
+    {
+      "service_uuid": "0000180a-0000-1000-8000-00805f9b34fb",
+      "characteristic_uuid": "00002a29-0000-1000-8000-00805f9b34fb",
+      "handle": 5,
+      "data_hex": "4c 53 37 36 37 28 34 74 68 29"
+    },
+    {
+      "service_uuid": "0000180a-0000-1000-8000-00805f9b34fb",
+      "characteristic_uuid": "00002a24-0000-1000-8000-00805f9b34fb",
+      "handle": 7,
+      "data_hex": ""
+    },
+    {
+      "service_uuid": "0000180a-0000-1000-8000-00805f9b34fb",
+      "characteristic_uuid": "00002a25-0000-1000-8000-00805f9b34fb",
+      "handle": 9,
+      "data_hex": "4c 4a"
+    },
+    {
+      "service_uuid": "0000180a-0000-1000-8000-00805f9b34fb",
+      "characteristic_uuid": "00002a26-0000-1000-8000-00805f9b34fb",
+      "handle": 11,
+      "data_hex": "56 32 36 36 34 34"
+    },
+    {
+      "service_uuid": "0000180a-0000-1000-8000-00805f9b34fb",
+      "characteristic_uuid": "00002a27-0000-1000-8000-00805f9b34fb",
+      "handle": 13,
+      "data_hex": "4c 4a 37 33 37 5f 4d 42 5f 56 32 2e 33"
+    },
+    {
+      "service_uuid": "0000180a-0000-1000-8000-00805f9b34fb",
+      "characteristic_uuid": "00002a28-0000-1000-8000-00805f9b34fb",
+      "handle": 15,
+      "data_hex": "30 30 31 30 30 30 30 31 30 33 31 31 30 31 31 30 30 30 30 31 31 31 30 31 30 30 31 00"
+    },
+    {
+      "service_uuid": "0000180a-0000-1000-8000-00805f9b34fb",
+      "characteristic_uuid": "00002a23-0000-1000-8000-00805f9b34fb",
+      "handle": 17,
+      "data_hex": ""
+    },
+    {
+      "service_uuid": "0000180a-0000-1000-8000-00805f9b34fb",
+      "characteristic_uuid": "00002a2a-0000-1000-8000-00805f9b34fb",
+      "handle": 19,
+      "data_hex": "4c 53 37 36 37 28 34 74 68 29"
+    },
+    {
+      "service_uuid": "0000180a-0000-1000-8000-00805f9b34fb",
+      "characteristic_uuid": "00002a50-0000-1000-8000-00805f9b34fb",
+      "handle": 21,
+      "data_hex": ""
+    },
+    {
+      "service_uuid": "0000180f-0000-1000-8000-00805f9b34fb",
+      "characteristic_uuid": "00002a19-0000-1000-8000-00805f9b34fb",
+      "handle": 24,
+      "data_hex": "00"
+    },
+    {
+      "service_uuid": "6e400801-b5a3-f393-e0a9-e50e24dcca9d",
+      "characteristic_uuid": "6e400004-b5a3-f393-e0a9-e50e24dcca9d",
+      "handle": 33,
+      "data_hex": ""
+    },
+    {
+      "service_uuid": "0000fee7-0000-1000-8000-00805f9b34fb",
+      "characteristic_uuid": "0000fec9-0000-1000-8000-00805f9b34fb",
+      "handle": 42,
+      "data_hex": ""
+    },
+    {
+      "service_uuid": "00003802-0000-1000-8000-00805f9b34fb",
+      "characteristic_uuid": "00004a02-0000-1000-8000-00805f9b34fb",
+      "handle": 45,
+      "data_hex": ""
+    }
+  ],
+  "gatt_services": [
+    {
+      "uuid": "00001800-0000-1000-8000-00805f9b34fb",
+      "handle": 1,
+      "characteristics": [
+        {
+          "uuid": "00002a00-0000-1000-8000-00805f9b34fb",
+          "handle": 2,
+          "properties": [
+            "read",
+            "write"
+          ],
+          "descriptors": []
+        }
+      ]
+    },
+    {
+      "uuid": "0000180a-0000-1000-8000-00805f9b34fb",
+      "handle": 4,
+      "characteristics": [
+        {
+          "uuid": "00002a29-0000-1000-8000-00805f9b34fb",
+          "handle": 5,
+          "properties": [
+            "read"
+          ],
+          "descriptors": []
+        },
+        {
+          "uuid": "00002a24-0000-1000-8000-00805f9b34fb",
+          "handle": 7,
+          "properties": [
+            "read"
+          ],
+          "descriptors": []
+        },
+        {
+          "uuid": "00002a25-0000-1000-8000-00805f9b34fb",
+          "handle": 9,
+          "properties": [
+            "read"
+          ],
+          "descriptors": []
+        },
+        {
+          "uuid": "00002a26-0000-1000-8000-00805f9b34fb",
+          "handle": 11,
+          "properties": [
+            "read"
+          ],
+          "descriptors": []
+        },
+        {
+          "uuid": "00002a27-0000-1000-8000-00805f9b34fb",
+          "handle": 13,
+          "properties": [
+            "read"
+          ],
+          "descriptors": []
+        },
+        {
+          "uuid": "00002a28-0000-1000-8000-00805f9b34fb",
+          "handle": 15,
+          "properties": [
+            "read"
+          ],
+          "descriptors": []
+        },
+        {
+          "uuid": "00002a23-0000-1000-8000-00805f9b34fb",
+          "handle": 17,
+          "properties": [
+            "read"
+          ],
+          "descriptors": []
+        },
+        {
+          "uuid": "00002a2a-0000-1000-8000-00805f9b34fb",
+          "handle": 19,
+          "properties": [
+            "read"
+          ],
+          "descriptors": []
+        },
+        {
+          "uuid": "00002a50-0000-1000-8000-00805f9b34fb",
+          "handle": 21,
+          "properties": [
+            "read"
+          ],
+          "descriptors": []
+        }
+      ]
+    },
+    {
+      "uuid": "0000180f-0000-1000-8000-00805f9b34fb",
+      "handle": 23,
+      "characteristics": [
+        {
+          "uuid": "00002a19-0000-1000-8000-00805f9b34fb",
+          "handle": 24,
+          "properties": [
+            "notify",
+            "read"
+          ],
+          "descriptors": [
+            {
+              "uuid": "00002902-0000-1000-8000-00805f9b34fb",
+              "handle": 26
+            }
+          ],
+          "notification_status": "Subscribed"
+        }
+      ]
+    },
+    {
+      "uuid": "6e400801-b5a3-f393-e0a9-e50e24dcca9d",
+      "handle": 27,
+      "characteristics": [
+        {
+          "uuid": "6e400002-b5a3-f393-e0a9-e50e24dcca9d",
+          "handle": 28,
+          "properties": [
+            "write-without-response",
+            "write"
+          ],
+          "descriptors": []
+        },
+        {
+          "uuid": "6e400003-b5a3-f393-e0a9-e50e24dcca9d",
+          "handle": 30,
+          "properties": [
+            "notify"
+          ],
+          "descriptors": [
+            {
+              "uuid": "00002902-0000-1000-8000-00805f9b34fb",
+              "handle": 32
+            }
+          ],
+          "notification_status": "Subscribed"
+        },
+        {
+          "uuid": "6e400004-b5a3-f393-e0a9-e50e24dcca9d",
+          "handle": 33,
+          "properties": [
+            "write-without-response",
+            "notify",
+            "read"
+          ],
+          "descriptors": [
+            {
+              "uuid": "00002902-0000-1000-8000-00805f9b34fb",
+              "handle": 35
+            }
+          ],
+          "notification_status": "Subscribed"
+        }
+      ]
+    },
+    {
+      "uuid": "0000fee7-0000-1000-8000-00805f9b34fb",
+      "handle": 36,
+      "characteristics": [
+        {
+          "uuid": "0000fec7-0000-1000-8000-00805f9b34fb",
+          "handle": 37,
+          "properties": [
+            "write"
+          ],
+          "descriptors": []
+        },
+        {
+          "uuid": "0000fec8-0000-1000-8000-00805f9b34fb",
+          "handle": 39,
+          "properties": [
+            "indicate"
+          ],
+          "descriptors": [
+            {
+              "uuid": "00002902-0000-1000-8000-00805f9b34fb",
+              "handle": 41
+            }
+          ],
+          "notification_status": "Subscribed"
+        },
+        {
+          "uuid": "0000fec9-0000-1000-8000-00805f9b34fb",
+          "handle": 42,
+          "properties": [
+            "read"
+          ],
+          "descriptors": []
+        }
+      ]
+    },
+    {
+      "uuid": "00003802-0000-1000-8000-00805f9b34fb",
+      "handle": 44,
+      "characteristics": [
+        {
+          "uuid": "00004a02-0000-1000-8000-00805f9b34fb",
+          "handle": 45,
+          "properties": [
+            "notify",
+            "read",
+            "write"
+          ],
+          "descriptors": [
+            {
+              "uuid": "00002902-0000-1000-8000-00805f9b34fb",
+              "handle": 47
+            }
+          ],
+          "notification_status": "Subscribed"
+        }
+      ]
+    },
+    {
+      "uuid": "0000ae00-0000-1000-8000-00805f9b34fb",
+      "handle": 128,
+      "characteristics": [
+        {
+          "uuid": "0000ae01-0000-1000-8000-00805f9b34fb",
+          "handle": 129,
+          "properties": [
+            "write-without-response"
+          ],
+          "descriptors": []
+        },
+        {
+          "uuid": "0000ae02-0000-1000-8000-00805f9b34fb",
+          "handle": 131,
+          "properties": [
+            "notify"
+          ],
+          "descriptors": [
+            {
+              "uuid": "00002902-0000-1000-8000-00805f9b34fb",
+              "handle": 133
+            }
+          ],
+          "notification_status": "Subscribed"
+        }
+      ]
+    }
+  ]
+}
+```
+
+</details>
+
 ## Limitations
 
 The app supports one BLE connection at a time and displays one battery level. The available data depends on what the device exposes to this BLE client. Some watches use proprietary services or require system pairing. Simultaneous access while a watch or accessory is connected to a phone depends on the device. Model-specific history sync, such as stored workouts or sleep, requires separate support. On macOS, the address column shows a platform-assigned UUID.
