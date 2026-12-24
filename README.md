@@ -102,8 +102,25 @@ The watch returned `LS767(4th)` in the Manufacturer Name characteristic. Seven o
 
 All six subscriptions showed `Subscribed`. No live packets arrived before the capture was taken, and the watch did not expose the standard Heart Rate Measurement (`2A37`) characteristic in this session.
 
+#### Live activity notifications
+
+A follow-up Ultra2 capture contains five complete notifications from characteristic `6e400003-b5a3-f393-e0a9-e50e24dcca9d` under service `6e400801-b5a3-f393-e0a9-e50e24dcca9d`. It also includes one additional payload whose timestamp and characteristic were cut off in the pasted capture. [Raw notification excerpt](docs/ultra2-live-notifications.json)
+
+The 20-byte payloads start with `cd 00 11 15 01 0c 00 0c`, which matches the FitPro daily activity summary. The receiving code in Gadgetbridge reads big-endian step total, distance, and calories from zero-based byte ranges `[10:14]`, `[14:18]`, and `[18:20]`. The distance unit was unverified for this watch, so BLE Live Monitor exposes it as `distance_raw`. [FitPro frame format](https://gadgetbridge.org/internals/specifics/fitpro-protocol/) · [Gadgetbridge FitPro decoder](https://github.com/Freeyourgadget/Gadgetbridge/blob/master/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/service/devices/fitpro/FitProDeviceSupport.java#L3508)
+
+| Receive time (UTC) | Steps | Distance (raw) | Calories |
+| --- | ---: | ---: | ---: |
+| `10:59:23.803` | 3,163 | 1,897 | 53 |
+| `10:59:29.180` | 3,169 | 1,900 | 53 |
+| `11:00:40.267` | 3,172 | 1,903 | 53 |
+| `11:00:48.397` | 3,182 | 1,909 | 53 |
+| `11:01:08.201` | 3,187 | 1,912 | 53 |
+| Timestamp omitted in capture | 3,192 | 1,915 | 53 |
+
+On matching live packets, the right panel shows steps and calories. The JSON keeps the original `data_hex` and adds the decoded `activity_totals` fields. This decoder was verified by replaying the captured packets through the notification display.
+
 <details>
-<summary>Full Ultra2 JSON capture</summary>
+<summary>Full Ultra2 JSON capture from the initial connection</summary>
 
 The Bluetooth address is redacted. The GATT reads, service inventory, and subscription results are reproduced from the captured session.
 

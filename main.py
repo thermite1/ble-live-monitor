@@ -188,6 +188,9 @@ class BleLiveMonitorApp:
             self.live_value.set(f"Heart rate: {packet['heart_rate_bpm']} bpm")
         elif "battery_percent" in packet:
             self.live_value.set(f"Battery: {packet['battery_percent']}%")
+        elif "activity_totals" in packet:
+            totals = packet["activity_totals"]
+            self.live_value.set(f"Steps: {totals['steps']:,} · Calories: {totals['calories']}")
         else:
             self.live_value.set(packet["characteristic_uuid"])
         data = packet["data_hex"]

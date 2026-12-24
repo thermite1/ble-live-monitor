@@ -1,0 +1,40 @@
+{
+  "leading_payload_without_metadata": "cd 00 11 15 01 0c 00 0c 00 00 00 00 0c 78 00 00 07 7b 00 35",
+  "notifications": [
+    {
+      "received_at": "2026-12-24T11:01:08.201+00:00",
+      "service_uuid": "6e400801-b5a3-f393-e0a9-e50e24dcca9d",
+      "characteristic_uuid": "6e400003-b5a3-f393-e0a9-e50e24dcca9d",
+      "handle": 30,
+      "data_hex": "cd 00 11 15 01 0c 00 0c 00 00 00 00 0c 73 00 00 07 78 00 35"
+    },
+    {
+      "received_at": "2026-12-24T11:00:48.397+00:00",
+      "service_uuid": "6e400801-b5a3-f393-e0a9-e50e24dcca9d",
+      "characteristic_uuid": "6e400003-b5a3-f393-e0a9-e50e24dcca9d",
+      "handle": 30,
+      "data_hex": "cd 00 11 15 01 0c 00 0c 00 00 00 00 0c 6e 00 00 07 75 00 35"
+    },
+    {
+      "received_at": "2026-12-24T11:00:40.267+00:00",
+      "service_uuid": "6e400801-b5a3-f393-e0a9-e50e24dcca9d",
+      "characteristic_uuid": "6e400003-b5a3-f393-e0a9-e50e24dcca9d",
+      "handle": 30,
+      "data_hex": "cd 00 11 15 01 0c 00 0c 00 00 00 00 0c 64 00 00 07 6f 00 35"
+    },
+    {
+      "received_at": "2026-12-24T10:59:29.180+00:00",
+      "service_uuid": "6e400801-b5a3-f393-e0a9-e50e24dcca9d",
+      "characteristic_uuid": "6e400003-b5a3-f393-e0a9-e50e24dcca9d",
+      "handle": 30,
+      "data_hex": "cd 00 11 15 01 0c 00 0c 00 00 00 00 0c 61 00 00 07 6c 00 35"
+    },
+    {
+      "received_at": "2026-12-24T10:59:23.803+00:00",
+      "service_uuid": "6e400801-b5a3-f393-e0a9-e50e24dcca9d",
+      "characteristic_uuid": "6e400003-b5a3-f393-e0a9-e50e24dcca9d",
+      "handle": 30,
+      "data_hex": "cd 00 11 15 01 0c 00 0c 00 00 00 00 0c 5b 00 00 07 69 00 35"
+    }
+  ]
+}

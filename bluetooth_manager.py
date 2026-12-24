@@ -19,6 +19,9 @@ BATTERY_LEVEL_STATUS = normalize_uuid_16(0x2BED)
 DEVICE_NAME = normalize_uuid_16(0x2A00)
 HEART_RATE_SERVICE = normalize_uuid_16(0x180D)
 HEART_RATE_MEASUREMENT = normalize_uuid_16(0x2A37)
+FITPRO_ACTIVITY_SERVICE = "6e400801-b5a3-f393-e0a9-e50e24dcca9d"
+FITPRO_ACTIVITY_NOTIFY = "6e400003-b5a3-f393-e0a9-e50e24dcca9d"
+FITPRO_DAY_TOTALS_HEADER = bytes.fromhex("cd 00 11 15 01 0c 00 0c")
 CONNECT_TIMEOUT = 12
 TEXT_CHARACTERISTICS = {
     "Manufacturer": normalize_uuid_16(0x2A29),
@@ -56,6 +59,13 @@ def _notification_packet(service_uuid, characteristic_uuid, handle, data):
         value_end = 3 if data[0] & 1 else 2
         if len(data) >= value_end:
             packet["heart_rate_bpm"] = int.from_bytes(data[1:value_end], "little")
+    if (service_uuid == FITPRO_ACTIVITY_SERVICE and characteristic_uuid == FITPRO_ACTIVITY_NOTIFY
+            and len(data) == 20 and data.startswith(FITPRO_DAY_TOTALS_HEADER)):
+        packet["activity_totals"] = {
+            "steps": int.from_bytes(data[10:14], "big"),
+            "distance_raw": int.from_bytes(data[14:18], "big"),
+            "calories": int.from_bytes(data[18:20], "big"),
+        }
     return packet
 
 
