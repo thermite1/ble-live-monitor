@@ -7,7 +7,7 @@
 | 230029008 | Berkay Demiral | [@thermite1](https://github.com/thermite1) |
 | 230029007 | Anıl Efe Çakmak | [@ANLLEFE](https://github.com/ANLLEFE) |
 | 230029021 | Elif Yıldırım | [@Elifbuseyildirm](https://github.com/Elifbuseyildirm) |
-| 240043002 | Öykünur Akyüz | — |
+| 240043002 | Öykünur Akyüz | [@oykunurakyz](https://github.com/oykunurakyz) |
 
 BLE Live Monitor is a desktop app that discovers nearby Bluetooth Low Energy (BLE) devices, reads their GATT characteristics, and streams notifications from a connected device. It uses Tkinter with `ttk` for the interface and Bleak for Bluetooth communication.
 
