@@ -80,6 +80,7 @@ Environment used for testing was Windows with Python 3.12.10, Tk 8.6, and Bleak 
 | Passed with mocks | An unavailable adapter, empty scan, failed connection and retry, missing or unreadable GATT fields, failed reads, unexpected disconnection, and window-close cleanup produced the expected results. Standard GATT UUIDs and value decoding were verified with Bleak service objects. |
 | Passed with mocks | Apple hardware and software revisions, GATT name fallback, and the display of unsupported or failed reads were verified through the interface. |
 | Passed in simulation | Incoming heart rate packets refreshed both the right panel and the JSON view. The feed stopped on disconnect and started again on reconnect. |
+| Passed with PineTime data replay | The application's notification handler displayed the four published PineTime readings in both the live JSON and the right panel. |
 | Passed with mocks | Both standard battery formats were checked with boundary percentages, optional fields, invalid data, and missing batteries. The Battery Level Status fallback was not verified on a physical watch. |
 | Failed initially, fixed and retested | Multiple Battery Service instances caused the GATT lookup to fail, and an unavailable adapter displayed a raw exception tuple. The app now uses the first valid battery reading and shows a readable error message. Both checks passed after the fixes. |
 | Pending | A physical smartwatch session, a disabled-adapter test, and testing on macOS and Linux. |
@@ -96,6 +97,8 @@ A test reported in the Bleak issue tracker used a **Pine64 PineTime** running **
   "heart_rate_bpm": [53, 30, 52, 45]
 }
 ```
+
+To verify BLE Live Monitor without the watch, the four published values were encoded as standard Heart Rate Measurement notifications and fed through the application's notification callback. The live JSON recorded all four values in order, and the right panel updated to 53, 30, 52, and 45 bpm as each notification arrived. This test verified packet decoding and the live display using a replay. The physical PineTime connection was performed in the published test above.
 
 ## Limitations
 
