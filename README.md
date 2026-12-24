@@ -80,15 +80,18 @@ Environment used for testing was Windows with Python 3.12.10, Tk 8.6, and Bleak 
 | Passed with mocks | An unavailable adapter, empty scan, failed connection and retry, missing or unreadable GATT fields, failed reads, unexpected disconnection, and window-close cleanup produced the expected results. Standard GATT UUIDs and value decoding were verified with Bleak service objects. |
 | Passed with mocks | Apple hardware and software revisions, GATT name fallback, and the display of unsupported or failed reads were verified through the interface. |
 | Passed in simulation | Incoming heart rate packets refreshed both the right panel and the JSON view. The feed stopped on disconnect and started again on reconnect. |
-| Passed with data replay | The application's notification handler displayed four [published PineTime readings](https://github.com/hbldh/bleak/issues/630) in both the live JSON and the right panel. |
-| Connected to a physical smartwatch | BLE Live Monitor discovered 7 GATT services, completed 14 characteristic reads, and subscribed to 6 characteristics on the LS767(4th). |
+| Connected to a physical smartwatch | BLE Live Monitor connected to the Ultra2, discovered 7 GATT services, completed 14 characteristic reads, and subscribed to 6 characteristics. |
 | Passed with mocks | Both standard battery formats were checked with boundary percentages, optional fields, invalid data, and missing batteries. The Battery Level Status fallback was not verified on a physical watch. |
 | Failed initially, fixed and retested | Multiple Battery Service instances caused the GATT lookup to fail, and an unavailable adapter displayed a raw exception tuple. The app now uses the first valid battery reading and shows a readable error message. Both checks passed after the fixes. |
 | Pending | A disabled-adapter test and testing on macOS and Linux. |
 
 ### Physical smartwatch test
 
-This session capture was taken in **BLE Live Monitor** with Simulation Mode disabled. The watch returned `LS767(4th)` in the Manufacturer Name characteristic. Seven of the fourteen successful reads contained data and the other seven returned empty payloads.
+> **Hardware test.** BLE Live Monitor connected to a physical **Ultra2** smartwatch with Simulation Mode disabled. The screenshot shows the app's device information panel from that test.
+
+![BLE Live Monitor connected to an Ultra2 smartwatch showing LS767(4th), firmware V26644, and a reported battery level of 0%](docs/ultra2-hardware-test.png)
+
+The watch returned `LS767(4th)` in the Manufacturer Name characteristic. Seven of the fourteen successful reads contained data and seven returned empty payloads.
 
 | Characteristic | Raw hex | Reported value |
 | --- | --- | --- |
