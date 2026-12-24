@@ -1,23 +1,30 @@
-"""Tkinter interface for SmartWatch Connect."""
+"""Tkinter interface for BLE Live Monitor."""
 
 import asyncio
+import json
 import threading
 import tkinter as tk
+from collections import deque
 from queue import Empty, SimpleQueue
 from time import monotonic
 from tkinter import ttk
+from tkinter.scrolledtext import ScrolledText
 
 from bleak.exc import BleakBluetoothNotAvailableError
 
 from bluetooth_manager import BluetoothManager, INFORMATION_FIELDS
 
 
-class SmartWatchApp:
+APP_NAME = "BLE Live Monitor"
+NOTIFICATION_HISTORY = 100
+
+
+class BleLiveMonitorApp:
     def __init__(self, root):
         self.root = root
-        root.title("SmartWatch Connect")
-        root.geometry("740x460")
-        root.minsize(630, 440)
+        root.title(APP_NAME)
+        root.geometry("740x620")
+        root.minsize(630, 570)
         root.protocol("WM_DELETE_WINDOW", self.close)
 
         self.simulation = tk.BooleanVar(value=True)
@@ -25,11 +32,16 @@ class SmartWatchApp:
         self.mode = tk.StringVar()
         self.status = tk.StringVar(value="Disconnected")
         self.message = tk.StringVar()
+        self.live_value = tk.StringVar(value="—")
+        self.live_detail = tk.StringVar()
         self.devices = []
         self.visible_devices = []
         self.connected_device = None
         self.operation = None
         self.closing = False
+        self.pending_notifications = None
+        self.notifications = deque(maxlen=NOTIFICATION_HISTORY)
+        self.connected_json = None
 
         self.lost_connections = SimpleQueue()
         self.reading_information = threading.Event()
@@ -43,6 +55,7 @@ class SmartWatchApp:
         self._build_interface()
         self._change_mode()
         root.after(50, self._check_operations)
+        self.notification_timer = root.after(200, self._check_notifications)
 
     def _run_bluetooth_loop(self):
         self.loop.run_forever()
@@ -58,6 +71,7 @@ class SmartWatchApp:
         style.configure("TLabelframe.Label", background="#f5f7fa", foreground="#172637")
         style.configure("Title.TLabel", font=("TkDefaultFont", 18, "bold"))
         style.configure("Status.TLabel", font=("TkDefaultFont", 10, "bold"))
+        style.configure("Live.TLabel", foreground="#15685a", font=("TkDefaultFont", 10, "bold"))
         style.configure("Treeview", rowheight=26, fieldbackground="white")
 
         page = ttk.Frame(self.root, padding=20)
@@ -65,8 +79,9 @@ class SmartWatchApp:
         page.columnconfigure(0, weight=3)
         page.columnconfigure(1, weight=2)
         page.rowconfigure(3, weight=1)
+        page.rowconfigure(6, weight=1)
 
-        ttk.Label(page, text="SmartWatch Connect", style="Title.TLabel").grid(
+        ttk.Label(page, text=APP_NAME, style="Title.TLabel").grid(
             row=0, column=0, sticky="w"
         )
         self.mode_toggle = ttk.Checkbutton(
@@ -116,6 +131,17 @@ class SmartWatchApp:
             ttk.Label(info_panel, textvariable=self.fields[label], wraplength=145).grid(
                 row=row, column=1, sticky="w", pady=2
             )
+        live_row = len(self.fields)
+        ttk.Separator(info_panel).grid(row=live_row, column=0, columnspan=2, sticky="ew", pady=6)
+        ttk.Label(info_panel, text="Latest BLE data", style="Status.TLabel").grid(
+            row=live_row + 1, column=0, columnspan=2, sticky="w"
+        )
+        ttk.Label(info_panel, textvariable=self.live_value, style="Live.TLabel", wraplength=210).grid(
+            row=live_row + 2, column=0, columnspan=2, sticky="w", pady=(2, 0)
+        )
+        ttk.Label(info_panel, textvariable=self.live_detail, wraplength=210).grid(
+            row=live_row + 3, column=0, columnspan=2, sticky="w"
+        )
 
         ttk.Label(page, textvariable=self.status, style="Status.TLabel").grid(
             row=4, column=0, columnspan=2, sticky="w", pady=(12, 2)
@@ -123,6 +149,51 @@ class SmartWatchApp:
         message = ttk.Label(page, textvariable=self.message)
         message.grid(row=5, column=0, columnspan=2, sticky="ew")
         message.bind("<Configure>", lambda event: message.configure(wraplength=event.width))
+
+        json_panel = ttk.LabelFrame(page, text="Live GATT data (JSON)", padding=8)
+        json_panel.grid(row=6, column=0, columnspan=2, sticky="nsew", pady=(12, 0))
+        self.json_view = ScrolledText(
+            json_panel, height=6, width=1, wrap="char", font="TkFixedFont",
+            background="#132333", foreground="#e2edf7", selectbackground="#31577a",
+            borderwidth=0, padx=10, pady=8,
+        )
+        self.json_view.pack(fill="both", expand=True)
+        self._show_json()
+
+    def _show_json(self, data=None, preserve_scroll=False):
+        position = self.json_view.yview()[0] if preserve_scroll else 0
+        self.json_view.configure(state="normal")
+        self.json_view.delete("1.0", "end")
+        if data is not None:
+            self.json_view.insert("1.0", json.dumps(data, ensure_ascii=False, indent=2))
+        self.json_view.configure(state="disabled")
+        self.json_view.yview_moveto(position)
+
+    def _check_notifications(self):
+        pending = self.pending_notifications
+        if self.connected_json is not None and pending:
+            for _ in range(len(pending)):
+                packet = pending.popleft()
+                self.notifications.append(packet)
+                if "battery_percent" in packet:
+                    self.fields["Battery"].set(f"{packet['battery_percent']}%")
+
+            self._show_latest_packet(self.notifications[-1])
+            self.connected_json["notifications"] = list(reversed(self.notifications))
+            self._show_json(self.connected_json, preserve_scroll=True)
+        self.notification_timer = self.root.after(200, self._check_notifications)
+
+    def _show_latest_packet(self, packet):
+        if "heart_rate_bpm" in packet:
+            self.live_value.set(f"Heart rate: {packet['heart_rate_bpm']} bpm")
+        elif "battery_percent" in packet:
+            self.live_value.set(f"Battery: {packet['battery_percent']}%")
+        else:
+            self.live_value.set(packet["characteristic_uuid"])
+        data = packet["data_hex"]
+        preview = f"{data[:35]}…" if len(data) > 35 else data or "Empty payload"
+        received_at = packet.get("received_at")
+        self.live_detail.set(f"{received_at[11:19]} UTC · {preview}" if received_at else f"Read · {preview}")
 
     def _change_mode(self):
         self._show_devices([])
@@ -157,8 +228,10 @@ class SmartWatchApp:
 
     def _select_device(self, _event):
         self._update_controls()
+        if self.operation is not None or self.connected_device is not None or self.closing:
+            return
         device = self._selected_device()
-        if device and self.operation is None and self.connected_device is None and not self.closing:
+        if device:
             if device.connectable is False:
                 self.message.set("This advertisement does not accept connections. Rescan if the device changes mode.")
             else:
@@ -198,6 +271,7 @@ class SmartWatchApp:
                         reason = str(error) or type(error).__name__
                     self.message.set(f"{action} failed. {reason}")
                     if action == "Connection":
+                        self.pending_notifications = None
                         self.status.set("Disconnected")
                 else:
                     on_success(result)
@@ -216,6 +290,7 @@ class SmartWatchApp:
                     self.connected_device = None
                 else:
                     self.loop.call_soon_threadsafe(self.loop.stop)
+                    self.root.after_cancel(self.notification_timer)
                     self.root.destroy()
                     return
         self.root.after(50, self._check_operations)
@@ -253,17 +328,45 @@ class SmartWatchApp:
         if device is None or device.connectable is False:
             return
         self.reading_information.clear()
+        self.pending_notifications = deque(maxlen=NOTIFICATION_HISTORY)
         self.status.set("Connecting… (0 s)")
         self.message.set(f"Selected device: {device.display_name} ({device.address})")
-        self._start("Connection", self.bluetooth.connect(device, self.reading_information.set),
-                    lambda information: self._show_connected(device, information))
+        self._start(
+            "Connection",
+            self.bluetooth.connect(device, self.reading_information.set, self.pending_notifications.append),
+            lambda result: self._show_connected(device, result),
+        )
 
-    def _show_connected(self, device, information):
+    def _show_connected(self, device, result):
+        information, reads, services = result
         self.connected_device = device
         self.status.set("Connected (simulated)" if device.simulated else "Connected")
         self.fields["Name"].set(device.display_name)
         for label, value in information.items():
-            self.fields[label].set(value)
+            if label in self.fields:
+                self.fields[label].set(value)
+        subscriptions = [
+            characteristic["notification_status"]
+            for service in services
+            for characteristic in service["characteristics"]
+            if "notification_status" in characteristic
+        ]
+        if reads:
+            self._show_latest_packet(reads[-1])
+        elif "Subscribed" in subscriptions:
+            self.live_value.set("Waiting for BLE notifications…")
+        elif subscriptions:
+            self.live_value.set("Notification subscriptions failed")
+        else:
+            self.live_value.set("No live characteristics exposed")
+        self.connected_json = {
+            "address": device.address,
+            "simulated": device.simulated,
+            "notifications": [],
+            "gatt_reads": reads,
+            "gatt_services": services,
+        }
+        self._show_json(self.connected_json)
         self.message.set(f"Device address / ID: {device.address}")
 
     def disconnect(self):
@@ -272,9 +375,15 @@ class SmartWatchApp:
 
     def _show_disconnected(self, _result=None):
         self.connected_device = None
+        self.pending_notifications = None
+        self.notifications.clear()
+        self.connected_json = None
         self.status.set("Disconnected")
+        self.live_value.set("—")
+        self.live_detail.set("")
         for field in self.fields.values():
             field.set("—")
+        self._show_json()
         self.message.set("Select a device to connect or scan again.")
 
     def close(self):
@@ -284,7 +393,7 @@ class SmartWatchApp:
 
 def main():
     root = tk.Tk()
-    SmartWatchApp(root)
+    BleLiveMonitorApp(root)
     root.mainloop()
 
 
