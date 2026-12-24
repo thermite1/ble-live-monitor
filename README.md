@@ -109,7 +109,7 @@ The watch returned `LS767(4th)` in the Manufacturer Name characteristic. Seven o
 | Hardware Revision (`2A27`) | `4c 4a 37 33 37 5f 4d 42 5f 56 32 2e 33` | `LJ737_MB_V2.3` |
 | Battery Level (`2A19`) | `00` | 0% as reported by the watch |
 
-All six subscriptions showed `Subscribed`. No live packets arrived before the capture was taken, and the watch did not expose the standard Heart Rate Measurement (`2A37`) characteristic in this session.
+All six subscriptions showed `Subscribed`. No live packets arrived before the capture was taken, and the watch did not expose the standard Heart Rate Measurement (`2A37`) characteristic in this session..
 
 #### Live activity notifications
 
